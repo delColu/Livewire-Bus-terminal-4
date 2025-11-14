@@ -26,8 +26,9 @@ class AdminBusSchedule extends Component
     #[Rule('required|exists:drivers,driver_id')]
     public $driver_id = '';
 
-    #[Rule('required|exists:fares,fare_id')]
-    public $fare_id = '';
+    #[Rule('required|exists:routes,route_id')]
+    public $route_id = '';
+
 
     #[Rule('required|date_format:H:i')]
     public $departure_time = '';
@@ -40,11 +41,11 @@ class AdminBusSchedule extends Component
         $this->reset([
             'bus_id',
             'driver_id',
-            'fare_id',
+            'route_id',
             'departure_time',
             'arrival_time',
             'editingId',
-            'isEditMode',
+            'isEditMode'
         ]);
     }
 
@@ -52,22 +53,15 @@ class AdminBusSchedule extends Component
         {
             $this->validate();
 
-            // Find the route associated with this fare
-            $route = Route::where('fare_id', $this->fare_id)->first();
-
-            if (!$route) {
-                session()->flash('message', '❌ No route found for the selected fare.');
-                return;
-            }
-
-            // Data to be saved
             $data = [
                 'bus_id' => $this->bus_id,
                 'driver_id' => $this->driver_id,
-                'route_id' => $route->route_id,
+                'route_id' => $this->route_id,
                 'departure_time' => $this->departure_time,
-                'arrival_time' => $this->arrival_time,
+                'arrival_time' => optional($this->arrival_time)->value(), // return null if not set
+                'updated_by_admin_id' => auth()->user()->admin_id ?? 1, // default 1
             ];
+
 
             // Check if editing or creating a new schedule
             if ($this->isEditMode && $this->editingId) {

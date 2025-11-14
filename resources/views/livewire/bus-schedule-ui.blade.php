@@ -4,11 +4,11 @@
 
         <div class="mb-6">
             <label for="search" class="sr-only">Search Schedules</label>
-            <input 
-                wire:model.live="search" 
+            <input
+                wire:model.live="search"
                 id="search"
-                type="text" 
-                placeholder="Search by Bus No., Route, or Type..." 
+                type="text"
+                placeholder="Search by Bus No., Route, or Type..."
                 class="mt-1 block w-full rounded-lg border-gray-600 bg-gray-700 text-white shadow-lg focus:border-yellow-500 focus:ring-yellow-500 transition duration-150 ease-in-out p-3 placeholder-gray-400"
             >
         </div>
@@ -64,7 +64,7 @@
                                     <td class="px-6 py-4 text-gray-400 font-semibold">{{ $schedule['estimated_distance'] }} km</td>
                                     <td class="px-6 py-4 text-white font-bold">{{ \Carbon\Carbon::parse($schedule['departure_time'])->format('h:i A') }}</td>
                                     <td class="px-6 py-4">
-                                        <span class="px-2 py-1 rounded-full text-xs font-semibold 
+                                        <span class="px-2 py-1 rounded-full text-xs font-semibold
                                             {{ $schedule['bus_type_name'] === 'Air-conditioned' ? 'bg-green-800 text-green-200' : 'bg-blue-800 text-blue-200' }}">
                                             {{ $schedule['bus_type_name'] }}
                                         </span>
@@ -86,12 +86,12 @@
                             <span class="text-2xl font-extrabold text-white">{{ \Carbon\Carbon::parse($schedule['departure_time'])->format('h:i A') }}</span>
                         </div>
                         <div class="text-sm text-gray-300 mb-2">
-                            {{ $schedule['route_name'] }} 
+                            {{ $schedule['route_name'] }}
                             <span class="ml-2 font-medium text-gray-500">({{ $schedule['estimated_distance'] }} km)</span>
                         </div>
                         <div class="flex justify-between items-center text-xs">
                             <span class="font-medium text-lg text-yellow-400">Fare: ₱{{ number_format($schedule['final_fare'], 2) }}</span>
-                            <span class="px-2 py-1 rounded-full text-xs font-semibold 
+                            <span class="px-2 py-1 rounded-full text-xs font-semibold
                                 {{ $schedule['bus_type_name'] === 'Air-conditioned' ? 'bg-green-800 text-green-200' : 'bg-blue-800 text-blue-200' }}">
                                 {{ $schedule['bus_type_name'] }}
                             </span>
@@ -120,23 +120,26 @@
                         <tbody class="bg-gray-900 divide-y divide-gray-700">
                             @foreach ($schedules as $schedule)
                                 <tr class="hover:bg-gray-800 transition">
-                                    <td class="px-6 py-4 text-yellow-400 font-medium">{{ $schedule->bus->bus_number }}</td>
-                                    <td class="px-6 py-4 text-gray-300">{{ $schedule->bus->route->route_name }}</td>
-                                    <td class="px-6 py-4 text-gray-400 font-semibold">{{ $schedule->bus->route->distance_km }} km</td>
+                                    <td class="px-6 py-4 text-yellow-400 font-medium">{{ $schedule->bus->bus_number ?? 'N/A' }}</td>
+                                    <td class="px-6 py-4 text-gray-300">{{ $schedule->route->route_name }}</td>
+                                    <td class="px-6 py-4 text-gray-400 font-semibold">{{ $schedule->route->distance_km }} km</td>
                                     <td class="px-6 py-4 text-white font-bold">{{ \Carbon\Carbon::parse($schedule->departure_time)->format('h:i A') }}</td>
                                     <td class="px-6 py-4">
-                                        <span class="px-2 py-1 rounded-full text-xs font-semibold 
+                                        <span class="px-2 py-1 rounded-full text-xs font-semibold
                                             {{ $schedule->bus->busType->type_name === 'Air-conditioned' ? 'bg-green-800 text-green-200' : 'bg-blue-800 text-blue-200' }}">
                                             {{ $schedule->bus->busType->type_name }}
                                         </span>
                                     </td>
                                     <td class="px-6 py-4 text-yellow-400 font-bold">₱{{ number_format($schedule->route->base_fare, 2) }}</td>
                                 </tr>
-                            
+
                             @endforeach
                         </tbody>
                     </table>
                 </div>
+                 <div class="mt-4 text-white">
+                            {{ $schedules->links() }}
+                        </div>
             </div>
         @else
             <p class="text-white/50 text-center py-12">No schedule data available or currently loading...</p>

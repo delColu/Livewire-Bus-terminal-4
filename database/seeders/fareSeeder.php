@@ -13,6 +13,6 @@ class fareSeeder extends Seeder
      */
     public function run(): void
     {
-        Fare::factory()->count(50)->create();
+        Fare::factory()->count(10)->create();
     }
 }

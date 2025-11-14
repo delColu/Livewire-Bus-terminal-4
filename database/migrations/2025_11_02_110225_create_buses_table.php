@@ -17,9 +17,6 @@ return new class extends Migration
             $table->string('bus_number', 20)->unique();
             $table->integer('capacity')->default(40);
 
-            $table->foreignId('route_id')->nullable()
-                ->references('route_id')->on('routes')->onDelete('set null');
-
             $table->foreignId('type_id')->nullable()
                 ->references('type_id')->on('bus_types')->onDelete('set null');
 

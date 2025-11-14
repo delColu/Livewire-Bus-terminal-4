@@ -14,7 +14,7 @@ class BusScheduleUI extends Component
     // Search filters
     public $selectedFareId = '';
     public $selectedBusType = '';
-    public $searchTerm = ''; 
+    public $searchTerm = '';
 
     // Data sources
     public $fares;
@@ -46,14 +46,14 @@ class BusScheduleUI extends Component
     public function render()
     {
         // Prepare search term for LIKE query
-        $searchTerm = '%' . $this->searchTerm . '%'; 
+        $searchTerm = '%' . $this->searchTerm . '%';
 
         // CHANGED: Using \App\Models\Schedule::query()
         $schedules = Schedule::query()
             // Eager load relationships to avoid N+1 issues in the view
             ->with(['bus.route', 'bus.busType', 'driver'])
 
-            
+
             // Filter by Search Term (Bus Number OR Driver Name)
             ->when($this->searchTerm, function ($query) use ($searchTerm) {
                 $query->where(function ($q) use ($searchTerm) {
@@ -72,12 +72,12 @@ class BusScheduleUI extends Component
             ->when($this->selectedFareId, function ($query) {
                 $query->where('fare_id', $this->selectedFareId);
             })
-            
+
             // Filter by Bus Type
             ->when($this->selectedBusType, function ($query) {
                 $query->where('bus_type', $this->selectedBusType);
             })
-            
+
             // Default ordering by departure time for a sensible schedule display
             ->orderBy('departure_time', 'asc')
             ->paginate(10); // Paginate the results

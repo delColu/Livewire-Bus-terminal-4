@@ -48,7 +48,7 @@ class routeFactory extends Factory
             'end_location' => $end,
             'distance_km' => $this->faker->numberBetween(10, 500),
             'base_fare' => $fare->base_fare,
-            'fare_id' => $fare->fare_id, // or $fare->fare_id if that's the column name
+            'fare_id' => $fare->fare_id,
             'updated_by_admin_id' => null,
         ];
 

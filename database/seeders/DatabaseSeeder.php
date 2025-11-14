@@ -39,7 +39,7 @@ class DatabaseSeeder extends Seeder
             fareSeeder::class,
             routeSeeder::class,
             busSeeder::class,
-            scheduleSeeder::class,
+            //scheduleSeeder::class,
             // ... (other seeders to call)
         ]);
     }
